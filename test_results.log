@@ -1,0 +1,29 @@
+=== Bước 1: Đăng ký Bác sĩ (doctor) ===
+{"id":1,"username":"bs_lananh","role":"doctor"}
+
+=== Bước 2: Đăng ký Dược sĩ (pharmacist) ===
+{"id":2,"username":"ds_minhkhoi","role":"pharmacist"}
+
+=== Bước 3: Bác sĩ đăng nhập -> lấy JWT ===
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJic19sYW5hbmgiLCJyb2xlIjoiZG9jdG9yIiwiaWF0IjoxNzg3MDE5Nzc4LCJleHAiOjE3ODcwMjA5Nzh9.CrOLNS9pDvEekLMOml--0tSZCx_Oa6Xn7WEhuDMR6HI","token_type":"bearer","expires_in_minutes":20}
+
+
+=== Bước 4: Bác sĩ gọi POST /prescriptions (tạo đơn thuốc) -> phải 201 ===
+{"message":"Đơn thuốc đã được tạo thành công.","prescription_id":1,"created_by":"bs_lananh"}
+HTTP_STATUS:201
+
+=== Bước 5: Dược sĩ đăng nhập -> lấy JWT ===
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkc19taW5oa2hvaSIsInJvbGUiOiJwaGFybWFjaXN0IiwiaWF0IjoxNzg3MDE5Nzc5LCJleHAiOjE3ODcwMjA5Nzl9.XQcmDi0uEjnsIheujxBHo3_czHhBcGGG0BX-okg9Rgk","token_type":"bearer","expires_in_minutes":20}
+
+
+=== Bước 6: Dược sĩ gọi POST /prescriptions (tạo đơn thuốc) -> phải bị 403 Forbidden ===
+{"detail":"Không đủ quyền hạn. Chỉ bác sĩ (doctor) được tạo đơn thuốc."}
+HTTP_STATUS:403
+
+=== Bước 7: Dược sĩ gọi GET /prescriptions/view (xem đơn) -> phải 200 OK ===
+{"message":"Có 1 đơn thuốc trong hệ thống.","viewed_by":"ds_minhkhoi","role":"pharmacist"}
+HTTP_STATUS:200
+
+=== Bước 8: Gọi API với token bị sửa 1 ký tự (giả mạo chữ ký) -> phải 401 ===
+{"detail":"Token không hợp lệ"}
+HTTP_STATUS:401
